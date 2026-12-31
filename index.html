@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A gift for Srwd</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--night:#4a0d24;--berry:#c4213f;--gold:#f0bd4f;--snow:#fff8f1;--ink:#3a0b1d;--w:min(540px,100vw - 76px,max(250px,62vh))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--night);color:var(--snow);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+header{text-align:center;padding:40px 20px 20px}
+h1{font:400 clamp(40px,10vw,64px)/1.1 "Berkshire Swash",Georgia,serif;margin:0;color:var(--gold);outline:0;text-wrap:balance}
+header p{margin:10px auto 0;max-width:30em;font-size:18px;text-wrap:balance}
+main{position:relative;flex:1;display:flex;flex-direction:column}
+.stage{position:relative;z-index:2;width:var(--w);height:calc(var(--w)*1.06);margin:0 auto;perspective:1500px}
+
+/* Gift */
+#gift{position:absolute;z-index:3;left:50%;bottom:0;width:min(330px,88%);transform:translateX(-50%);padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;transition:transform .7s 1s ease-in,opacity .3s 1.4s,visibility 0s 1.8s;-webkit-tap-highlight-color:transparent}
+#gift svg{display:block;width:100%;overflow:visible}
+#gift b{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%) rotate(-4deg);background:var(--snow);color:var(--ink);font:400 24px/1 "Berkshire Swash",Georgia,serif;padding:12px 20px;border-radius:6px;white-space:nowrap}
+.lid{transform-origin:50% 0;animation:nudge 2.8s infinite;transition:translate .8s cubic-bezier(.3,.7,.5,1),rotate .8s,opacity .3s .5s}
+@keyframes nudge{0%,80%,100%{transform:none}85%{transform:translateY(-10px) rotate(-2deg)}91%{transform:translateY(-6px) rotate(2deg)}}
+.open .lid{animation:none;translate:70px -230px;rotate:35deg;opacity:0}
+.open #gift{transform:translate(-50%,70px);opacity:0;visibility:hidden}
+:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:8px}
+
+/* ThinkPad: a deck lying down, and a lid hinged on the deck's back edge */
+.laptop{position:absolute;inset:0;transform-style:preserve-3d;transform:translateY(70px) scale(.55);opacity:0;visibility:hidden;transition:transform .9s .7s cubic-bezier(.2,.9,.3,1.1),opacity .25s .7s}
+.open .laptop{transform:none;opacity:1;visibility:visible}
+.deck,.cover{position:absolute;left:0;width:100%;height:calc(var(--w)*.66)}
+.deck{top:calc(var(--w)*.66);transform-origin:50% 0;transform:rotateX(62deg);transform-style:preserve-3d}
+.deck svg{display:block;width:100%;height:100%}
+.lip{position:absolute;left:0;top:100%;width:100%;height:calc(var(--w)*.03);background:#0c0c0e;border-radius:0 0 8px 8px;transform-origin:50% 0;transform:rotateX(-90deg)}
+.cover{top:0;transform-origin:50% 100%;transform-style:preserve-3d;transform:rotateX(-116deg);transition:transform 1.3s 1.7s cubic-bezier(.45,.05,.3,1)}
+.open .cover{transform:rotateX(5deg)}
+.face{position:absolute;inset:0;border-radius:calc(var(--w)*.02);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#1b1b1e}
+.back{transform:rotateX(180deg) translateZ(2px);background:linear-gradient(160deg,#303034,#1b1b1e 60%)}
+.back .tp{position:absolute;right:7%;bottom:9%;font-size:calc(var(--w)*.06)}
+.screen{padding:2.4% 2.4% 5%;box-shadow:inset 0 0 0 1px #3a3a3f}
+.view{position:relative;height:100%;overflow:hidden;background:#000;border-radius:3px}
+video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 43%}
+video:fullscreen{object-fit:contain;background:#000}
+.boot{position:absolute;inset:0;display:grid;place-items:center;background:#000;transition:opacity .4s}
+.boot .tp{font-size:calc(var(--w)*.1)}
+.playing .boot{opacity:0}
+.tp{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-style:italic;line-height:1;color:#d9d9dc;letter-spacing:-.02em}
+.tp i{position:relative}
+.tp i::before{content:"";position:absolute;left:.1em;top:.06em;width:.19em;height:.19em;border-radius:50%;background:#e2231a}
+.screen>.tp{position:absolute;left:3%;bottom:1.1%;font-size:calc(var(--w)*.022)}
+
+.trees{position:absolute;inset:auto 0 calc(100% - 40px);width:100%;height:150px;fill:#250411}
+.ground{position:relative;z-index:1;flex:1;margin-top:-70px;padding:112px 20px 40px;background:var(--snow);color:var(--ink);text-align:center;border-radius:50% 50% 0 0/54px 54px 0 0}
+h2{font:400 32px/1.15 "Berkshire Swash",Georgia,serif;margin:0 0 16px;outline:0;text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.acts button{font:800 17px/1.2 Nunito,system-ui,sans-serif;min-height:50px;padding:12px 24px;border-radius:26px;border:0;cursor:pointer;background:var(--berry);color:#fff}
+.acts button:hover{background:#a81733}
+.acts #full{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.acts #full:hover{background:#f3dfd8}
+.ground :focus-visible{outline-color:#8a5a00;outline-offset:3px;border-radius:26px}
+#status{min-height:1.6em;margin:12px 0 0;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <h1>A gift for Srwd</h1>
+  <p id="lead">Tap the box to open it. Turn your sound on first.</p>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <div class="laptop">
+      <div class="deck"><svg id="keys" viewBox="0 0 600 396" aria-hidden="true"></svg><div class="lip"></div></div>
+      <div class="cover">
+        <div class="face back" aria-hidden="true"><span class="tp">Th<i>ı</i>nkPad</span></div>
+        <div class="face screen">
+          <div class="view">
+            <video id="video" src="video.mp4" preload="auto" playsinline aria-label="Video of Srwd"></video>
+            <div class="boot" aria-hidden="true"><span class="tp">Th<i>ı</i>nkPad</span></div>
+          </div>
+          <span class="tp" aria-hidden="true">Lenovo</span>
+        </div>
+      </div>
+    </div>
+    <button id="gift" type="button" aria-label="Open your gift, Srwd">
+      <svg viewBox="0 -110 440 380" aria-hidden="true">
+        <path fill="#c4213f" d="M22 0H418V258q0 12-12 12H34q-12 0-12-12Z"/>
+        <path fill="#a11430" d="M22 0H418V24H22Z"/>
+        <g fill="#e2566c"><circle cx="70" cy="60" r="8"/><circle cx="130" cy="100" r="8"/><circle cx="66" cy="225" r="8"/><circle cx="150" cy="236" r="8"/><circle cx="292" cy="62" r="8"/><circle cx="372" cy="84" r="8"/><circle cx="300" cy="232" r="8"/><circle cx="376" cy="216" r="8"/></g>
+        <path fill="#f0bd4f" d="M196 0H244V270H196Z"/>
+        <g class="lid">
+          <rect x="4" y="-34" width="432" height="48" rx="8" fill="#d93450"/>
+          <path fill="#f7cf74" d="M192-34H248V14H192Z"/>
+          <path fill="#f0bd4f" d="M220-36C190-96 120-104 124-68 127-42 180-34 220-36ZM220-36C250-96 320-104 316-68 313-42 260-34 220-36Z"/>
+          <path fill="#b9801c" d="M206-40C185-72 150-80 150-66 152-52 180-42 206-40ZM234-40C255-72 290-80 290-66 288-52 260-42 234-40Z"/>
+          <rect x="203" y="-56" width="34" height="28" rx="10" fill="#f7cf74"/>
+        </g>
+      </svg>
+      <b>For Srwd</b>
+    </button>
+  </div>
+  <div class="ground">
+    <svg class="trees" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150 50 40 100 150ZM70 150 135 0 200 150ZM180 150 225 60 270 150ZM300 150 350 45 400 150ZM385 150 430 0 475 150ZM725 150 770 0 815 150ZM800 150 850 45 900 150ZM930 150 975 60 1020 150ZM1000 150 1065 0 1130 150ZM1100 150 1150 40 1200 150Z"/></svg>
+    <section id="done" hidden>
+      <h2 id="title" tabindex="-1">Your ThinkPad is here, Srwd</h2>
+      <div class="acts"><button id="again" type="button">Play again</button><button id="full" type="button">Full screen</button></div>
+      <p id="status" role="status"></p>
+    </section>
+  </div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const stage=$('stage'),video=$('video');
+
+/* Keyboard: rows of key widths, each row filling the same line */
+{
+  const rows=[[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,2],[1.5,1,1,1,1,1,1,1,1,1,1,1,1,1.5],[1.8,1,1,1,1,1,1,1,1,1,1,1,2.2],[2.3,1,1,1,1,1,1,1,1,1,1,2.7],[1,1,1,1,5,1,1,1,1,1,1]];
+  let s='<rect width="600" height="396" rx="12" fill="#222225"/><rect x="24" y="22" width="552" height="212" rx="6" fill="#111113"/>';
+  rows.forEach((row,r)=>{
+    const unit=544/row.reduce((a,b)=>a+b);let x=28;
+    for(const k of row){s+=`<rect x="${x+2}" y="${28+r*34}" width="${k*unit-4}" height="29" rx="4" fill="#2d2d31"/>`;x+=k*unit}
+  });
+  s+='<circle cx="292" cy="162" r="8" fill="#e2231a"/><rect x="190" y="244" width="220" height="140" rx="6" fill="#19191b"/>';
+  s+='<path fill="#2d2d31" d="M192 246H262V268H192ZM265 246H335V268H265ZM338 246H408V268H338Z"/><path fill="#e2231a" d="M192 265H262V268H192ZM338 265H408V268H338Z"/>';
+  s+='<text x="478" y="368" fill="#c9c9cd" font-family="Arial,Helvetica,sans-serif" font-size="24" font-weight="700" font-style="italic">ThinkPad</text>';
+  $('keys').innerHTML=s;
+}
+
+/* Snow, plus confetti when the gift opens */
+const cv=$('sky'),cx=cv.getContext('2d');
+let W,H,bits=[];
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};
+size();addEventListener('resize',size);
+if(!still){
+  const flakes=Array.from({length:45},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,s:.3+Math.random()*.7}));
+  const draw=()=>{
+    cx.clearRect(0,0,W,H);
+    cx.fillStyle='rgba(255,248,241,.75)';
+    for(const f of flakes){
+      f.y+=f.s;f.x+=Math.sin(f.y/50)*.3;
+      if(f.y>H){f.y=-5;f.x=Math.random()*W}
+      cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();
+    }
+    bits=bits.filter(b=>b.y<H+20);
+    for(const b of bits){
+      b.vy+=.16;b.x+=b.vx;b.y+=b.vy;b.a+=.15;
+      cx.save();cx.translate(b.x,b.y);cx.rotate(b.a);cx.fillStyle=b.c;cx.fillRect(-5,-3,10,6);cx.restore();
+    }
+    requestAnimationFrame(draw);
+  };
+  draw();
+}
+const confetti=()=>{
+  if(still)return;
+  const r=stage.getBoundingClientRect(),c=['#f0bd4f','#c4213f','#ffffff','#2f8f5b'];
+  for(let i=0;i<110;i++)bits.push({x:r.left+r.width/2,y:r.bottom-r.height*.5,vx:(Math.random()-.5)*13,vy:-3-Math.random()*8,a:Math.random()*6,c:c[i%4]});
+};
+
+const failed='The video didn’t load. Check your connection, then tap Play again.';
+const play=async()=>{
+  $('status').textContent='';
+  if(video.error)video.load();
+  try{video.currentTime=0;await video.play()}
+  catch(e){
+    if(e.name==='AbortError')return;
+    $('status').textContent=e.name==='NotAllowedError'?'Tap Play again to start the video.':failed;
+  }
+};
+video.addEventListener('playing',()=>{if(stage.classList.contains('ready'))stage.classList.add('playing')});
+
+$('gift').addEventListener('click',()=>{
+  if(stage.classList.contains('open'))return;
+  /* Phones only allow sound for a video started by a tap, so start it here and hold it until the lid is up */
+  video.play().catch(()=>{});video.pause();
+  stage.classList.add('open');
+  $('gift').disabled=true;
+  setTimeout(confetti,still?0:350);
+  setTimeout(()=>{
+    stage.classList.add('ready');
+    $('lead').textContent='Merry Christmas. Look who’s on the screen.';
+    $('done').hidden=false;
+    $('title').focus({preventScroll:true});
+    play();
+  },still?0:3300);
+});
+$('again').addEventListener('click',play);
+$('full').addEventListener('click',()=>{
+  if(video.requestFullscreen)video.requestFullscreen().catch(()=>{$('status').textContent='Full screen isn’t available in this browser.'});
+  else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+  else $('status').textContent='Full screen isn’t available in this browser.';
+});
+}
+</script>
+</body>
+</html>
